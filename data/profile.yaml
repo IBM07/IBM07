@@ -1,0 +1,71 @@
+# Single source of truth for the profile. "source" says where each claim comes from.
+login: IBM07
+name: Mohammed Ibrahim Aejaz
+title: AI Engineer
+place: Dubai
+tagline: I build for the last mile, not just the demo.      # portfolio
+looking_for: Open to AI engineering roles and freelance projects
+links:
+  - {id: portfolio, label: Portfolio, url: "https://portfolio-ibrahim-az.vercel.app/"}
+  - {id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/mohammedibrahimaejaz/"}
+  - {id: email, label: Email me, url: "mailto:ibrahimaejaz@gmail.com"}
+
+projects:   # order = order along the road, demo to production
+  - id: fintrack
+    name: FinTrack
+    status: LIVE
+    url: https://nlp-finance-tracker.pages.dev
+    height: 70
+    color: c
+    summary: Track money in plain English or voice. The AI never writes SQL.
+    steps: [[Say it, text or voice], [LLM, to JSON], [Validate, Pydantic], [Database, ORM only], [Undo, 10 seconds]]
+    stack: Python, FastAPI, React, PostgreSQL, Groq, Deepgram. Android app in progress.
+    source: IBM07/nlp-finance-tracker README; IBM07/FinTrack README (private)
+  - id: hyperdrive
+    name: HyperDrive AI
+    status: OPEN SOURCE
+    url: https://github.com/IBM07/Marketing_Agent
+    height: 104
+    color: c
+    summary: Turns one sentence into checked leads and email outreach.
+    steps: [[Goal, one line], [Discover, web search], [Extract, regex first], [Validate, LLM checks], [Outreach, email]]
+    stack: TypeScript, Next.js, PostgreSQL, Redis, BullMQ, Docker
+    source: IBM07/Marketing_Agent src/lib/queue/workers
+  - id: invoiceflow
+    name: InvoiceFlow
+    status: LIVE DEMO, BY INVITE
+    url: https://invoiceflow-ai-seven.vercel.app/
+    height: 140
+    color: b
+    summary: Reads invoice PDFs and sends only the doubtful ones to a person.
+    steps: [[PDF in, email], [Read, text or OCR], [LLM, strict JSON], [Score, 5 signals], [Approve, or review]]
+    stack: TypeScript, Next.js, Fastify, Supabase, Cloudflare Workers, Groq
+    source: IBM07/InvoiceflowAI README and apps/extraction-service (private)
+  - id: budbyte
+    name: BudByte
+    status: LIVE, EARLY PREVIEW
+    url: https://github.com/IBM07/bud_byte
+    height: 184
+    color: a
+    summary: An AI companion that remembers what you tell it and nudges you.
+    steps: [[Message, Telegram + web], [Router, LLM], [To-dos, if needed], [Memory, pgvector], [Reply, streamed]]
+    skip: 2        # this step (0-based) can be bypassed
+    stack: Python, FastAPI, LangGraph, PostgreSQL, Redis, Next.js
+    source: IBM07/bud_byte services/api/src/budbyte_api/graphs/supervisor.py
+
+stack_matrix:   # columns follow the projects above; 1 = shown by a manifest or source file
+  - [Python, [1, 0, 0, 1]]
+  - [TypeScript, [1, 1, 1, 1]]
+  - [FastAPI, [1, 0, 0, 1]]
+  - [Next.js, [0, 1, 1, 1]]
+  - [React / Native, [1, 0, 0, 0]]
+  - [LangGraph, [0, 0, 0, 1]]
+  - [Groq, [1, 1, 1, 1]]
+  - [PostgreSQL, [1, 1, 1, 1]]
+  - [Redis, [0, 1, 0, 1]]
+  - [Docker, [0, 1, 0, 1]]
+
+journey:   # from the portfolio resume data
+  - {when: Certification, what: "Oracle Cloud Infrastructure 2025 AI Foundations Associate"}
+  - {when: Certification, what: "Oracle Fusion AI Agent Studio Foundations Associate"}
+  - {when: Dec 2025 to Feb 2026, what: "Junior AI Engineer at Ayvik (Essentient): backend for a voice AI calling platform"}
