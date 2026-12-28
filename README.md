@@ -30,12 +30,8 @@ My last 12 months of GitHub activity, rebuilt daily.
 
 Python and TypeScript, with LangGraph and Groq for the AI parts.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><img src="assets/journey-light.svg" alt="Certifications and work experience" width="100%"></picture>
-
-- Certification: Oracle Cloud Infrastructure 2025 AI Foundations Associate
-- Certification: Oracle Fusion AI Agent Studio Foundations Associate
-- Dec 2025 to Feb 2026: Junior AI Engineer at Ayvik (Essentient): backend for a voice AI calling platform
-
 ## Get in touch
 
-<p align="center"><a href="https://portfolio-ibrahim-az.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" alt="Portfolio" width="30%"></picture></a> <a href="https://www.linkedin.com/in/mohammedibrahimaejaz/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn" width="30%"></picture></a> <a href="mailto:ibrahimaejaz@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email me" width="30%"></picture></a></p>
+Have a role or a project in mind? Let's talk.
+
+<p align="center"><a href="https://portfolio-ibrahim-az.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" alt="Portfolio" width="32%"></picture></a> <a href="https://www.linkedin.com/in/mohammedibrahimaejaz/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn" width="32%"></picture></a> <a href="mailto:ibrahimaejaz@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email me" width="32%"></picture></a></p>

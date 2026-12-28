@@ -6,9 +6,9 @@ place: Dubai
 tagline: I build for the last mile, not just the demo.      # portfolio
 looking_for: Open to AI engineering roles and freelance projects
 links:
-  - {id: portfolio, label: Portfolio, url: "https://portfolio-ibrahim-az.vercel.app/"}
-  - {id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/mohammedibrahimaejaz/"}
-  - {id: email, label: Email me, url: "mailto:ibrahimaejaz@gmail.com"}
+  - {id: portfolio, label: Portfolio, note: Work and resume, color: a, url: "https://portfolio-ibrahim-az.vercel.app/"}
+  - {id: linkedin, label: LinkedIn, note: Let's connect, color: c, url: "https://www.linkedin.com/in/mohammedibrahimaejaz/"}
+  - {id: email, label: Email me, note: ibrahimaejaz@gmail.com, color: b, url: "mailto:ibrahimaejaz@gmail.com"}
 
 projects:   # order = order along the road, demo to production
   - id: fintrack
@@ -64,8 +64,3 @@ stack_matrix:   # columns follow the projects above; 1 = shown by a manifest or 
   - [PostgreSQL, [1, 1, 1, 1]]
   - [Redis, [0, 1, 0, 1]]
   - [Docker, [0, 1, 0, 1]]
-
-journey:   # from the portfolio resume data
-  - {when: Certification, what: "Oracle Cloud Infrastructure 2025 AI Foundations Associate"}
-  - {when: Certification, what: "Oracle Fusion AI Agent Studio Foundations Associate"}
-  - {when: Dec 2025 to Feb 2026, what: "Junior AI Engineer at Ayvik (Essentient): backend for a voice AI calling platform"}

@@ -156,36 +156,29 @@ def toolbox(t):
         f'{p["name"]}: ' + ", ".join(r[0] for r in rows if r[1][i]) for i, p in enumerate(projects)), css)
 
 
-def wrap_words(s, limit):
-    lines = [""]
-    for word in s.split():
-        if lines[-1] and len(lines[-1]) + len(word) + 1 > limit:
-            lines.append(word)
-        else:
-            lines[-1] = f"{lines[-1]} {word}".strip()
-    return lines
+ICONS = {   # 24x24 line icons
+    "portfolio": '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>',
+    "linkedin": '<rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.5 11v6M11.5 17v-6M11.5 13.5c0-3.4 5-3.4 5 0V17M7.5 7.4v.2"/>',
+    "email": '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/>',
+}
 
 
-def journey(t):
-    items = P["journey"]
-    height = 130 + len(items) * 124
-    b = text(40, 66, "Milestones", 46, t["ink"], 700)
-    b += f'<path d="M64 130V{height - 80}" stroke="{t["a"]}" stroke-width="5" stroke-dasharray="14 12" class="dash"/>'
-    for i, item in enumerate(items):
-        y = 132 + i * 124
-        b += f'<circle cx="64" cy="{y}" r="15" fill="{t["bg"]}" stroke="{t["b"]}" stroke-width="6"/>'
-        b += text(108, y + 8, item["when"], 26, t["b"], 700, font=MONO)
-        for n, line in enumerate(wrap_words(item["what"], 72)):
-            b += text(108, y + 48 + n * 36, line, 30, t["ink"])
-    css = ".dash{animation:d 1s linear infinite}@keyframes d{to{stroke-dashoffset:-26}}"
-    return svg(t, height, b, "Milestones: " + "; ".join(f'{i["when"]}: {i["what"]}' for i in items), css)
-
-
-def button(t, link):
-    body = rect(3, 3, 394, 94, t["panel"], 18, f'stroke="{t["a"]}" stroke-width="4"')
-    body += text(200, 64, link["label"], 36, t["ink"], 700, "middle")
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100" role="img" '
-            f'aria-label="{link["label"]}">{body}</svg>\n')
+def button(t, link, i):
+    col = t[link["color"]]
+    body = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity=".2"/>'
+            f'<stop offset="1" stop-color="{col}" stop-opacity=".02"/></linearGradient></defs>')
+    body += rect(0, 0, 400, 230, t["bg"], 28) + rect(3, 3, 394, 224, "url(#g)", 26, f'stroke="{col}" stroke-width="3"')
+    body += f'<circle cx="200" cy="72" r="46" fill="{col}" class="ring" style="animation-delay:{i}s"/>'
+    body += f'<circle cx="200" cy="72" r="40" fill="{col}"/>'
+    body += (f'<g transform="translate(176 48) scale(2)" fill="none" stroke="{t["bg"]}" stroke-width="1.8" '
+             f'stroke-linecap="round" stroke-linejoin="round">{ICONS[link["id"]]}</g>')
+    body += text(200, 164, link["label"], 40, t["ink"], 700, "middle")
+    body += text(200, 202, link["note"], 26, t["sub"], 400, "middle")
+    css = (".ring{opacity:.25;transform-origin:200px 72px;animation:r 3s ease-out infinite backwards}"
+           "@keyframes r{0%{transform:scale(.85);opacity:.6}70%,100%{transform:scale(1.35);opacity:0}}"
+           "@media (prefers-reduced-motion:reduce){.ring{animation:none!important}}")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230" width="400" height="230" role="img" '
+            f'aria-label="{link["label"]}: {link["note"]}"><style>{css}</style>{body}</svg>\n')
 
 
 def picture(name, alt, width="100%"):
@@ -206,11 +199,10 @@ def readme():
             "My last 12 months of GitHub activity, rebuilt daily.", "",
             picture("toolbox", "Technologies and the projects that use each one"), "",
             "Python and TypeScript, with LangGraph and Groq for the AI parts.", "",
-            picture("journey", "Certifications and work experience"), ""]
-    out += [f'- {i["when"]}: {i["what"]}' for i in P["journey"]]
-    out += ["", "## Get in touch", "",
+            ]
+    out += ["## Get in touch", "", "Have a role or a project in mind? Let's talk.", "",
             '<p align="center">' + " ".join(
-                f'<a href="{l["url"]}">{picture("link-" + l["id"], l["label"], "30%")}</a>' for l in P["links"]) + "</p>", ""]
+                f'<a href="{l["url"]}">{picture("link-" + l["id"], l["label"], "32%")}</a>' for l in P["links"]) + "</p>", ""]
     return "\n".join(out)
 
 
@@ -223,9 +215,8 @@ def main():
             files[f'{p["id"]}-{mode}'] = card(t, p)
         files[f"climb-{mode}"] = climb(t)
         files[f"toolbox-{mode}"] = toolbox(t)
-        files[f"journey-{mode}"] = journey(t)
-        for link in P["links"]:
-            files[f'link-{link["id"]}-{mode}'] = button(t, link)
+        for i, link in enumerate(P["links"]):
+            files[f'link-{link["id"]}-{mode}'] = button(t, link, i)
     for name, content in files.items():
         (ROOT / f"assets/{name}.svg").write_text(content, encoding="utf-8", newline="\n")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
